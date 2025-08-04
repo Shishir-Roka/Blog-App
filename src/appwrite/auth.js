@@ -10,7 +10,7 @@ export class AuthService{
     constructor(){
       this.client
       .setEndpoint(config.appWriteUrl)
-      .setEndpoint(config.appWriteProjectID );
+      .setProject(config.appWriteProjectID );
 
       this.account = new Account(this.client)
     }
