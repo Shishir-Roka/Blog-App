@@ -8,6 +8,7 @@ import Header from './components/Header/Header'
 
 function App() {
   // Important when the data fetch takes time 
+  
     const [loading,setLoading] = useState(true)
     const dispatch = useDispatch()
 
