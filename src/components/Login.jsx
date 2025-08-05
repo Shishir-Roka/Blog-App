@@ -53,6 +53,7 @@ function Login() {
                 placeholder="Email address"
                 value={email}
                 autoComplete="email"
+                
                 {...register('email', {
                   required: "Email is required",
                   pattern: {
