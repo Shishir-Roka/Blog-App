@@ -17,13 +17,13 @@ export class Service {
   }
 
   // create a post using slug as document id
-  async createPost({ title, slug, content, featureImage, status = "active", userId }) {
+  async createPost({ title, slug, content, featureImage, status = "active", userID }) {
     try {
       return await this.databases.createDocument(
         config.appWriteDatabaseID,
         config.appWriteCollectionID,
         slug,
-        { title, content, featureImage, status, userId }
+        { title, content, featureImage, status, userID }
       );
     } catch (error) {
       console.error("Service.createPost error:", error);

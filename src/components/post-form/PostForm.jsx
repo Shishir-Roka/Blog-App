@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react' 
+import React, { useCallback, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { RTE, Select, Button } from '../index'
 import { Input } from "../Input";
@@ -46,7 +46,7 @@ function PostForm({ post }) {
         }
         const newPost = await service.createPost({
           ...data,
-          userId: userData.$id,
+          userID: userData.$id,
           featureImage: fileId
         })
         if (newPost) {
@@ -113,7 +113,10 @@ function PostForm({ post }) {
           </div>
         )}
         <Select
-          options={["active", "inactive"]}
+          options={[
+            { value: 'active', label: 'Active' },
+            { value: 'inactive', label: 'Inactive' }
+          ]}
           label="Status"
           className="mb-4"
           {...register("status", { required: true })}
