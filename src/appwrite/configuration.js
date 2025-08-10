@@ -1,7 +1,6 @@
+
 import config from "../conf/config";
-import { Client, ID, Databases, Storage, Query } from "appwrite"
-
-
+import { Client, ID, Databases, Storage, Query } from "appwrite";
 
 export class Service {
   client = new Client();
@@ -11,52 +10,39 @@ export class Service {
   constructor() {
     this.client
       .setEndpoint(config.appWriteUrl)
-      .setEndpoint(config.appWriteProjectID);
+      .setProject(config.appWriteProjectID);
 
     this.databases = new Databases(this.client);
     this.bucket = new Storage(this.client);
   }
 
-  async createPost({ title, slug, content, featureImage, status, userId }) {
+  // create a post using slug as document id
+  async createPost({ title, slug, content, featureImage, status = "active", userId }) {
     try {
       return await this.databases.createDocument(
         config.appWriteDatabaseID,
         config.appWriteCollectionID,
         slug,
-        {
-          title,
-          content,
-          featureImage,
-          status,
-          userId
-        }
-
-
-      )
-
-
+        { title, content, featureImage, status, userId }
+      );
     } catch (error) {
-      throw error
+      console.error("Service.createPost error:", error);
+      throw error;
     }
   }
 
+  // update document by its id (slug)
   async updatePost(slug, { title, content, featureImage, status }) {
     try {
       return await this.databases.updateDocument(
         config.appWriteDatabaseID,
         config.appWriteCollectionID,
         slug,
-        {
-          title,
-          content,
-          featureImage,
-          status,
-
-        }
-
-      )
+        { title, content, featureImage, status }
+      );
     } catch (error) {
-      throw error
+      console.error("Service.updatePost error:", error);
+      throw error;
     }
   }
 
@@ -66,12 +52,11 @@ export class Service {
         config.appWriteDatabaseID,
         config.appWriteCollectionID,
         slug
-      )
-      return true
-
+      );
+      return true;
     } catch (error) {
-      throw error
-      return false
+      console.error("Service.deletePost error:", error);
+      return false;
     }
   }
 
@@ -81,63 +66,60 @@ export class Service {
         config.appWriteDatabaseID,
         config.appWriteCollectionID,
         slug
-      )
-
-
+      );
     } catch (error) {
-      throw error
-      return false
+      console.error("Service.getPost error:", error);
+      return null;
     }
   }
 
+  // listDocuments for multiple posts — queries must be an array of Query.* calls
   async getPosts(queries = [Query.equal("status", "active")]) {
     try {
-      return await this.databases.getDocument(
+      return await this.databases.listDocuments(
         config.appWriteDatabaseID,
         config.appWriteCollectionID,
         queries
-      )
+      );
     } catch (error) {
-      throw error
-      return false
+      console.error("Service.getPosts error:", error);
+      return { documents: [] };
     }
   }
 
+  // upload a File object (from input[type=file])
   async uploadFile(file) {
     try {
       return await this.bucket.createFile(
         config.appWriteBucketID,
         ID.unique(),
         file
-      )
-
+      );
     } catch (error) {
-      throw error
-      return false
+      console.error("Service.uploadFile error:", error);
+      return null;
     }
   }
 
   async deleteFile(fileId) {
     try {
-       await this.bucket.deleteFile(
-        config.appWriteBucketID,
-        fileId
-      )
-      return true
+      await this.bucket.deleteFile(config.appWriteBucketID, fileId);
+      return true;
     } catch (error) {
-      throw error
-      return false
+      console.error("Service.deleteFile error:", error);
+      return false;
     }
   }
-  getFilePreview(fileId){
-    return this.bucket.getFilePreview(
-        config.appWriteBucketID,
-        fileId
 
-    )
-
+  // get file preview url (returns a promise)
+  getFilePreview(fileId) {
+    try {
+      return this.bucket.getFilePreview(config.appWriteBucketID, fileId);
+    } catch (error) {
+      console.error("Service.getFilePreview error:", error);
+      return null;
+    }
   }
-
 }
 
 const service = new Service();
