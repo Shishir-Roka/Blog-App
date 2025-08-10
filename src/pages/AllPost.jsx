@@ -15,7 +15,7 @@ function Post() {
         const fetchedPost = await service.getPosts([])
         if (fetchedPost) {
           setPost(fetchedPost.documents)
-          console.log('fetchedPost:', fetchedPost);
+         
           
         } else {
           setError('Post not found')

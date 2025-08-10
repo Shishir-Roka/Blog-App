@@ -111,15 +111,23 @@ export class Service {
     }
   }
 
-  // get file preview url (returns a promise)
-  getFilePreview(fileId) {
-    try {
-      return this.bucket.getFilePreview(config.appWriteBucketID, fileId);
-    } catch (error) {
-      console.error("Service.getFilePreview error:", error);
-      return null;
-    }
+  
+getFileURL(fileId) {
+  if (!fileId) {
+    console.warn("getFileURL called without fileId");
+    return null;
   }
+  try {
+    return this.bucket.getFileView(config.appWriteBucketID, fileId); 
+  } catch (error) {
+    console.error(`Service.getFileURL error for fileId ${fileId}:`, error);
+    return null;
+  }
+}
+
+
+
+
 }
 
 const service = new Service();
