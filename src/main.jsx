@@ -17,7 +17,7 @@ import Post from './pages/Post.jsx'
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <App />,  // App should have <Outlet />
+    element: <App />, 
     children: [
       { path: '/', element: <Home /> },
       { 
@@ -61,8 +61,12 @@ const router = createBrowserRouter([
         )
       },
       {
-        path: '/post/:id',
-        element: <Post />
+        path:"/post/:slug" ,
+        element: (
+      
+          <Post />
+          
+        )
       },
     ]
   }

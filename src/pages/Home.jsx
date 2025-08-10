@@ -11,7 +11,7 @@ function Home() {
       try {
         const response = await service.getPosts();
         if (isMounted) {
-          setPosts(response.documents || []); // ✅ FIX
+          setPosts(response.documents || []); 
         }
       } catch (error) {
         console.error('Error fetching posts:', error);
