@@ -12,14 +12,17 @@ export default function Post() {
 
     const userData = useSelector((state) => state.auth.userData);
 
-    const isAuthor = post && userData ? post.userId === userData.$id : false;
-    console.log(isAuthor);
+    const [isAuthor, setIsAuthor] = useState(false);
     
 
     useEffect(() => {
         if (slug) {
             service.getPost(slug).then((post) => {
-                if (post) setPost(post);
+                if (post){ 
+                    setPost(post);
+                    const  Author = post && userData ? post.userID === userData.$id : false;
+                    setIsAuthor(Author);
+                }
                 else navigate("/");
             });
         } else navigate("/");
