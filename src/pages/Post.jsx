@@ -13,6 +13,8 @@ export default function Post() {
     const userData = useSelector((state) => state.auth.userData);
 
     const isAuthor = post && userData ? post.userId === userData.$id : false;
+    console.log(isAuthor);
+    
 
     useEffect(() => {
         if (slug) {
@@ -37,7 +39,7 @@ export default function Post() {
             <Container>
                 <div className="w-full flex justify-center mb-4 relative border rounded-xl p-2">
                     <img
-                        src={service.getFilePreview(post.featureImage)}
+                        src={service.getFileURL(post.featureImage)}
                         alt={post.title}
                         className="rounded-xl"
                     />
