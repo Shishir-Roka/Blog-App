@@ -112,6 +112,7 @@ function PostForm({ post }) {
                     label="Slug"
                     placeholder="post-url-slug"
                     className="transition-all duration-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent border-gray-300 rounded-lg font-mono text-sm bg-gray-50"
+                    
                     {...register("slug", { required: true })}
                     onInput={(e) => {
                       setValue("slug", slugTransform(e.currentTarget.value), { shouldValidate: true });

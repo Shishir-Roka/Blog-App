@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import service from '../appwrite/configuration';
 import PostCard from '../components/PostCard';
+import { Link, useNavigate } from 'react-router-dom';
 
 function Home() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     let isMounted = true;
@@ -41,6 +43,8 @@ function Home() {
       </div>
     );
   }
+
+
 
   if (!posts.length) {
     return (
@@ -86,10 +90,14 @@ function Home() {
             Every post is a journey waiting to be explored.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="px-8 py-4 bg-white text-blue-700 font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 hover:bg-gray-50">
+            <button className="px-8 py-4 bg-white text-blue-700 font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 hover:bg-gray-50"
+            onClick={() => navigate('/all-posts')}
+            >
               Start Reading
             </button>
-            <button className="px-8 py-4 border-2 border-white text-white font-semibold rounded-full hover:bg-white hover:text-blue-700 transition-all duration-200 transform hover:scale-105">
+            <button className="px-8 py-4 border-2 border-white text-white font-semibold rounded-full hover:bg-white hover:text-blue-700 transition-all duration-200 transform hover:scale-105"
+            onClick={() => navigate('/add-post')}
+            >
               Write Your Story
             </button>
           </div>
@@ -147,12 +155,14 @@ function Home() {
               Your voice matters, and we'd love to hear from you.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+              
+              <button className="px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
+              onClick={() => navigate('/add-post')}
+              >
                 Start Writing Today
               </button>
-              <button className="px-8 py-4 border-2 border-blue-300 text-blue-700 font-semibold rounded-full hover:bg-blue-50 transition-all duration-200 transform hover:scale-105">
-                Learn More
-              </button>
+              
+             
             </div>
           </div>
         </div>
@@ -167,18 +177,7 @@ function Home() {
         </button>
       </div>
 
-      <style jsx>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
+      
     </div>
   );
 }

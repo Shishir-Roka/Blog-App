@@ -1,7 +1,7 @@
 import  service  from '../appwrite/configuration'
 import { Link } from 'react-router-dom'
 
-function PostCard({ $id, title, featureImage, content, status, $createdAt }) {
+function PostCard({ $id, title, featureImage, content, status, $createdAt, authorName}) {
   
   
   const getPreviewText = (htmlContent) => {
@@ -102,9 +102,9 @@ function PostCard({ $id, title, featureImage, content, status, $createdAt }) {
           <div className="flex items-center justify-between pt-3 border-t border-gray-100">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
-                <span className="text-white text-xs font-semibold">A</span>
+                <span className="text-white text-xs font-semibold">{authorName.charAt(0)}</span>
               </div>
-              <span className="text-sm font-medium text-gray-700">Author</span>
+              <span className="text-sm font-medium text-gray-700">{authorName}</span>
             </div>
             
             <div className="flex items-center gap-1 text-blue-600 group-hover:text-blue-700 transition-colors duration-200">
