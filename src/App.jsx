@@ -8,33 +8,31 @@ import Header from './components/Header/Header'
 import { Outlet } from 'react-router-dom'
 
 function App() {
-  // Important when the data fetch takes time 
-  
-    const [loading,setLoading] = useState(true)
-    const dispatch = useDispatch()
+  const [loading, setLoading] = useState(true)
+  const dispatch = useDispatch()
 
-    useEffect(()=>{
-      authService.getCurrentUser()
-      .then((userData)=>{
-          if(userData){
-            dispatch(login(userData))
-          }
-          else{dispatch(logout()) }
+  useEffect(() => {
+    authService.getCurrentUser()
+      .then((userData) => {
+        if (userData) {
+          dispatch(login(userData))
+        }
+        else { dispatch(logout()) }
       })
-      .finally(()=>setLoading(false))
-   
-    },[])
+      .finally(() => setLoading(false))
+  }, [])
 
-
-    return !loading ? 
-    <div className="w-full">
-     <Header/>
-      <main>
-       <Outlet/>
+  return !loading ?
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <main className="flex-grow pt-20"> 
+        <Outlet />
       </main>
-      <Footer/>
+      <Footer />
     </div>
-    :  <> <div>Loading</div></>
+    : <div className="min-h-screen flex items-center justify-center">
+        <div className="text-lg font-medium text-gray-600">Loading...</div>
+      </div>
 }
 
 export default App
