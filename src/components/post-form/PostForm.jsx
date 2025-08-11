@@ -47,7 +47,8 @@ function PostForm({ post }) {
         const newPost = await service.createPost({
           ...data,
           userID: userData.$id,
-          featureImage: fileId
+          featureImage: fileId,
+          authorName: userData.name
         })
         if (newPost) {
           navigate(`/post/${newPost.$id}`)

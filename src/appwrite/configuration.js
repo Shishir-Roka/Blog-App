@@ -1,6 +1,6 @@
 
 import config from "../conf/config";
-import { Client, ID, Databases, Storage, Query } from "appwrite";
+import { Client, ID, Databases, Storage, Query  } from "appwrite";
 
 export class Service {
   client = new Client();
@@ -17,13 +17,13 @@ export class Service {
   }
 
   // create a post using slug as document id
-  async createPost({ title, slug, content, featureImage, status = "active", userID }) {
+  async createPost({ title, slug, content, featureImage, status = "active", userID,authorName }) {
     try {
       return await this.databases.createDocument(
         config.appWriteDatabaseID,
         config.appWriteCollectionID,
         slug,
-        { title, content, featureImage, status, userID }
+        { title, content, featureImage, status, userID, authorName }
       );
     } catch (error) {
       console.error("Service.createPost error:", error);
@@ -124,10 +124,6 @@ getFileURL(fileId) {
     return null;
   }
 }
-
-
-
-
 }
 
 const service = new Service();
