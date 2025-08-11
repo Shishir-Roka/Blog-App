@@ -53,7 +53,7 @@ const router = createBrowserRouter([
         )
       },
       {
-        path: '/edit-post/:id',
+        path: '/edit-post/:slug',
         element: (
           <AuthLayout authentication>
             <EditPost />
