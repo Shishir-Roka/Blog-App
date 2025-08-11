@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
+import authService from '../appwrite/auth';
 import service from '../appwrite/configuration';
 import PostCard from '../components/PostCard';
-import { Link, useNavigate } from 'react-router-dom';
+import {  useNavigate } from 'react-router-dom';
 
 function Home() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [isloggedIn, setIsLoggedIn] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -13,6 +15,10 @@ function Home() {
     const fetchPosts = async () => {
       try {
         const response = await service.getPosts();
+        const user = authService.getCurrentUser();
+        if (user) {
+          setIsLoggedIn(true);
+        }
         if (isMounted) {
           setPosts(response.documents || []); 
           setLoading(false);
@@ -44,6 +50,39 @@ function Home() {
     );
   }
 
+   if (!isloggedIn) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50">
+        <div className="container mx-auto px-4 py-16">
+          <div className="flex items-center justify-center min-h-[80vh]">
+            <div className="text-center max-w-md">
+              <div className="w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-12 h-12 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-3">Login Required</h2>
+              <p className="text-gray-600 mb-6">Please login or sign up to read posts and join our community.</p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <button 
+                  className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
+                  onClick={() => navigate('/login')}
+                >
+                  Login
+                </button>
+                <button 
+                  className="px-6 py-3 border-2 border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white font-semibold rounded-full transition-all duration-200 transform hover:scale-105"
+                  onClick={() => navigate('/signup')}
+                >
+                  Sign Up
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
 
   if (!posts.length) {

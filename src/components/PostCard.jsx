@@ -1,5 +1,6 @@
 import  service  from '../appwrite/configuration'
 import { Link } from 'react-router-dom'
+import parse from "html-react-parser";
 
 function PostCard({ $id, title, featureImage, content, status, $createdAt, authorName}) {
   
@@ -7,8 +8,8 @@ function PostCard({ $id, title, featureImage, content, status, $createdAt, autho
   const getPreviewText = (htmlContent) => {
     if (!htmlContent) return "Click to read more...";
     
-    // Remove HTML tags and get first 120 characters
-    const textContent = htmlContent.replace(/<[^>]*>/g, '');
+   
+    const textContent = parse(htmlContent);
     return textContent.length > 120 
       ? textContent.substring(0, 120) + "..." 
       : textContent;
