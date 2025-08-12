@@ -14,7 +14,6 @@ The project demonstrates a clean and scalable architecture using component-based
   <li>Responsive UI with Tailwind CSS</li>
   <li>Dynamic routing for individual blog post pages</li>
   <li>Author attribution for posts</li>
-  <li>SEO-friendly URLs using slugs</li>
 </ul>
 
 <h2>🛠️ Technologies Used</h2>
@@ -23,7 +22,7 @@ The project demonstrates a clean and scalable architecture using component-based
   <li><strong>Backend:</strong> Appwrite (Database, Storage, Authentication)</li>
   <li><strong>Routing:</strong> React Router DOM</li>
   <li><strong>State Management:</strong> React hooks and context</li>
-  <li><strong>Deployment:</strong> Vercel / Netlify (frontend), Appwrite Cloud (backend)</li>
+  <li><strong>Deployment: Appwrite Cloud (backend)</li>
 </ul>
 
 <h2>📂 Repository Structure (Typical)</h2>
