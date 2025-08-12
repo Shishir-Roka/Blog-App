@@ -1,19 +1,10 @@
 import  service  from '../appwrite/configuration'
 import { Link } from 'react-router-dom'
-import parse from "html-react-parser";
+
 
 function PostCard({ $id, title, featureImage, content, status, $createdAt, authorName}) {
   
-  
-  const getPreviewText = (htmlContent) => {
-    if (!htmlContent) return "Click to read more...";
-    
-   
-    const textContent = parse(htmlContent);
-    return textContent.length > 120 
-      ? textContent.substring(0, 120) + "..." 
-      : textContent;
-  };
+ 
 
   // Format date
   const formatDate = (dateString) => {
@@ -94,10 +85,7 @@ function PostCard({ $id, title, featureImage, content, status, $createdAt, autho
             {title}
           </h2>
 
-          {/* Preview Text */}
-          <p className="text-gray-600 text-sm leading-relaxed line-clamp-3 flex-grow mb-4">
-            {getPreviewText(content)}
-          </p>
+   
 
           {/* Footer */}
           <div className="flex items-center justify-between pt-3 border-t border-gray-100">

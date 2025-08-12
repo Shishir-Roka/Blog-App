@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import service from '../appwrite/configuration'
 import PostCard from '../components/PostCard';
 
@@ -9,10 +9,12 @@ function Post() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
+  const navigate = useNavigate()
+
   useEffect(() => {
     const fetchPost = async () => {
       try {
-        const fetchedPost = await service.getPosts([])
+        const fetchedPost = await service.getPosts()
         if (fetchedPost) {
           setPost(fetchedPost.documents)
         } else {
@@ -71,10 +73,7 @@ function Post() {
               <div 
                 key={post.$id} 
                 className="group"
-                style={{
-                  animationDelay: `${index * 100}ms`,
-                  animation: 'fadeInUp 0.6s ease-out forwards'
-                }}
+             
               >
                 <div className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 overflow-hidden h-full">
                   <PostCard {...post} />
@@ -138,18 +137,6 @@ function Post() {
         </button>
       </div>
 
-      <style jsx>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </div>
   );
 }

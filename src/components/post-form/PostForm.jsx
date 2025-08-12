@@ -198,7 +198,7 @@ function PostForm({ post }) {
 
                 {/* Action Buttons */}
                 <div className="space-y-3">
-                  <Button 
+                  <button 
                     type="submit" 
                     className={`w-full py-3 px-6 rounded-xl font-semibold text-white transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-lg ${
                       post 
@@ -221,11 +221,11 @@ function PostForm({ post }) {
                         Publish Post
                       </span>
                     )}
-                  </Button>
+                  </button>
                   
                   {/* Save as Draft Button for new posts */}
                   {!post && (
-                    <Button 
+                    <button 
                       type="button"
                       onClick={() => {
                         setValue('status', 'inactive')
@@ -239,7 +239,7 @@ function PostForm({ post }) {
                         </svg>
                         Save as Draft
                       </span>
-                    </Button>
+                    </button>
                   )}
                 </div>
 

@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import authService from '../appwrite/auth';
 import service from '../appwrite/configuration';
 import PostCard from '../components/PostCard';
-import {  useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
 function Home() {
   const [posts, setPosts] = useState([]);
@@ -10,17 +11,21 @@ function Home() {
   const [isloggedIn, setIsLoggedIn] = useState(false);
   const navigate = useNavigate();
 
+  const { status } = useSelector((state) => state.auth);
+  
+
   useEffect(() => {
+      if (status) {
+        setIsLoggedIn(true);
+      }
+
     let isMounted = true;
     const fetchPosts = async () => {
       try {
         const response = await service.getPosts();
-        const user = authService.getCurrentUser();
-        if (user) {
-          setIsLoggedIn(true);
-        }
+       
         if (isMounted) {
-          setPosts(response.documents || []); 
+          setPosts(response.documents || []);
           setLoading(false);
         }
       } catch (error) {
@@ -33,7 +38,7 @@ function Home() {
 
     fetchPosts();
     return () => { isMounted = false; };
-  }, []);
+  }, [status]);
 
   if (loading) {
     return (
@@ -50,7 +55,7 @@ function Home() {
     );
   }
 
-   if (!isloggedIn) {
+  if (!posts.length || !isloggedIn) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50">
         <div className="container mx-auto px-4 py-16">
@@ -64,13 +69,13 @@ function Home() {
               <h2 className="text-2xl font-bold text-gray-900 mb-3">Login Required</h2>
               <p className="text-gray-600 mb-6">Please login or sign up to read posts and join our community.</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <button 
+                <button
                   className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
                   onClick={() => navigate('/login')}
                 >
                   Login
                 </button>
-                <button 
+                <button
                   className="px-6 py-3 border-2 border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white font-semibold rounded-full transition-all duration-200 transform hover:scale-105"
                   onClick={() => navigate('/signup')}
                 >
@@ -85,28 +90,28 @@ function Home() {
   }
 
 
-  if (!posts.length) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50">
-        <div className="container mx-auto px-4 py-16">
-          <div className="flex items-center justify-center min-h-[60vh]">
-            <div className="text-center max-w-md">
-              <div className="w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-12 h-12 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H15" />
-                </svg>
-              </div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-3">No Posts Yet</h2>
-              <p className="text-gray-600 mb-6">Be the first to share your thoughts and stories with the world.</p>
-              <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
-                Create First Post
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  // if (!posts.length) {
+  //   return (
+  //     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50">
+  //       <div className="container mx-auto px-4 py-16">
+  //         <div className="flex items-center justify-center min-h-[60vh]">
+  //           <div className="text-center max-w-md">
+  //             <div className="w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+  //               <svg className="w-12 h-12 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  //                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H15" />
+  //               </svg>
+  //             </div>
+  //             <h2 className="text-2xl font-bold text-gray-900 mb-3">No Posts Yet</h2>
+  //             <p className="text-gray-600 mb-6">Be the first to share your thoughts and stories with the world.</p>
+  //             <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+  //               Create First Post
+  //             </button>
+  //           </div>
+  //         </div>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50">
@@ -116,7 +121,7 @@ function Home() {
           <div className="absolute inset-0 bg-gradient-to-br from-blue-600/90 to-purple-700/90"></div>
           <div className="absolute inset-0 bg-black/20"></div>
         </div>
-        
+
         <div className="relative container mx-auto px-4 py-20 text-center">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
             Welcome to Our
@@ -125,17 +130,17 @@ function Home() {
             </span>
           </h1>
           <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Discover amazing stories, insights, and ideas from our community of writers. 
+            Discover amazing stories, insights, and ideas from our community of writers.
             Every post is a journey waiting to be explored.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button className="px-8 py-4 bg-white text-blue-700 font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 hover:bg-gray-50"
-            onClick={() => navigate('/all-posts')}
+              onClick={() => navigate('/all-posts')}
             >
               Start Reading
             </button>
             <button className="px-8 py-4 border-2 border-white text-white font-semibold rounded-full hover:bg-white hover:text-blue-700 transition-all duration-200 transform hover:scale-105"
-            onClick={() => navigate('/add-post')}
+              onClick={() => navigate('/add-post')}
             >
               Write Your Story
             </button>
@@ -168,8 +173,8 @@ function Home() {
         {/* Posts Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {posts.map((post, index) => (
-            <div 
-              key={post.$id} 
+            <div
+              key={post.$id}
               className="group"
               style={{
                 animationDelay: `${index * 100}ms`,
@@ -190,33 +195,35 @@ function Home() {
               Have a Story to Tell?
             </h3>
             <p className="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
-              Join our community of writers and share your unique perspective with the world. 
+              Join our community of writers and share your unique perspective with the world.
               Your voice matters, and we'd love to hear from you.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              
+
               <button className="px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
-              onClick={() => navigate('/add-post')}
+                onClick={() => navigate('/add-post')}
               >
                 Start Writing Today
               </button>
-              
-             
+
+
             </div>
           </div>
         </div>
       </div>
 
-      {/* Floating Action Button */}
       <div className="fixed bottom-8 right-8 z-40">
-        <button className="w-14 h-14 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-110 flex items-center justify-center">
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="w-14 h-14 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-110 flex items-center justify-center"
+        >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
           </svg>
         </button>
       </div>
 
-      
+
     </div>
   );
 }
