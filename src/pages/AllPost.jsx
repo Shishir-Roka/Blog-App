@@ -2,21 +2,32 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import service from '../appwrite/configuration'
 import PostCard from '../components/PostCard';
+import authService from '../appwrite/auth'
 
 function Post() {
   const { slug } = useParams()
   const [posts, setPost] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [currentUser, setCurrentUser] = useState(null);
   const [error, setError] = useState(null)
+
 
   const navigate = useNavigate()
 
   useEffect(() => {
     const fetchPost = async () => {
       try {
-        const fetchedPost = await service.getPosts()
+        const user = await authService.getCurrentUser();;
+        setCurrentUser(user);
+
+
+        const fetchedPost = await service.getPosts([])
+      
+        
         if (fetchedPost) {
           setPost(fetchedPost.documents)
+          console.log(fetchedPost.documents);
+          
         } else {
           setError('Post not found')
         }
@@ -28,6 +39,13 @@ function Post() {
     }
     fetchPost()
   }, [slug])
+
+    const visiblePosts = posts?.filter(post => {
+    if (post.status === "active") return true;
+    if (post.status === "inactive" && post.userID === currentUser?.$id) return true;
+    return false;
+  });
+
 
   if (loading) {
     return (
@@ -69,7 +87,7 @@ function Post() {
         {/* Posts Grid */}
         {posts && posts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {posts.map((post, index) => (
+            {visiblePosts.map((post, index) => (
               <div 
                 key={post.$id} 
                 className="group"
