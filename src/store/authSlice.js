@@ -1,10 +1,10 @@
-// store/authSlice.js
+
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-  status: false, // or isLoggedIn
+  status: false,
   userData: null,
-  loading: true, // NEW FLAG
+  loading: true, 
 };
 
 const authSlice = createSlice({

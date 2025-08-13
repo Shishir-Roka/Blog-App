@@ -15,7 +15,7 @@ function Login() {
   const handleLogin = async (data) => {
     setError("");
     try {
-      // Step 1: Attempt login
+    
       const session = await authService.login(data);
 
       if (!session) {
@@ -23,7 +23,7 @@ function Login() {
         return;
       }
 
-      // Step 2: Get current user
+      
       const userData = await authService.getCurrentUser();
       if (userData) {
         dispatch(authLogin(userData));

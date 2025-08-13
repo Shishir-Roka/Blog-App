@@ -19,7 +19,7 @@ function Signup() {
   const handleSignup = async (data) => {
     setError("");
     try {
-      // Step 1: Create account
+      
       const newUser = await authService.createAccount(data);
 
       if (!newUser) {
@@ -27,7 +27,7 @@ function Signup() {
         return;
       }
 
-      // Step 2: Fetch current user
+      
       const currentUser = await authService.getCurrentUser();
       if (currentUser) {
         dispatch(authLogin(currentUser));

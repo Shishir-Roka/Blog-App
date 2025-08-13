@@ -47,7 +47,7 @@ export class AuthService {
       // if no session, Appwrite throws; return null to indicate not logged in
       if (error && error.code === 401) return null;
       console.error("AuthService.getCurrentUser error:", error);
-      throw error;
+      
     }
   }
 
@@ -58,7 +58,7 @@ export class AuthService {
       return true;
     } catch (error) {
       console.error("AuthService.logout error:", error);
-      throw error;
+     
     }
   }
 }

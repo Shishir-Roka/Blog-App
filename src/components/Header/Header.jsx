@@ -74,12 +74,7 @@ function Header() {
               {/* Enhanced Logout Button */}
               {authStatus && (
                 <li>
-                  <LogoutBtn className="px-4 py-2 rounded-full text-gray-700 hover:text-red-600 font-medium transition-all duration-300 hover:bg-red-50">
-                    <span className="flex items-center gap-2">
-                      <span className="text-sm opacity-70">🚪</span>
-                      Logout
-                    </span>
-                  </LogoutBtn>
+                  <LogoutBtn />
                 </li>
               )}
             </ul>
