@@ -19,7 +19,7 @@ function App() {
         }
         else { dispatch(logout()) }
       })
-      .finally(() => setLoading(false))
+      
   }, [])
 
   return  ( <div className="min-h-screen flex flex-col">
@@ -27,7 +27,7 @@ function App() {
       <main className="flex-grow pt-20"> 
         <Outlet />
       </main>
-      <Footer />
+      <Footer />  
     </div>)
     
 }

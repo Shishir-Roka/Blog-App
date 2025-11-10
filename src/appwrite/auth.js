@@ -13,14 +13,13 @@ export class AuthService {
     this.account = new Account(this.client);
   }
 
-  // Create account, log in and return the full user object
   async createAccount({ email, password, name }) {
     try {
       const userAccount = await this.account.create(ID.unique(), email, password, name);
-      // If created, create session and return the user object
+  
       if (userAccount) {
-        await this.login({ email, password });            // create session
-        return await this.getCurrentUser();               // return full user object
+        await this.login({ email, password });            
+        return await this.getCurrentUser();        
       }
       return userAccount;
     } catch (error) {
@@ -29,7 +28,6 @@ export class AuthService {
     }
   }
 
-  // create session (email/password)
   async login({ email, password }) {
     try {
       return await this.account.createEmailPasswordSession(email, password);
@@ -39,19 +37,17 @@ export class AuthService {
     }
   }
 
-  // return the currently logged in user (full user object)
+
   async getCurrentUser() {
     try {
       return await this.account.get();
     } catch (error) {
-      // if no session, Appwrite throws; return null to indicate not logged in
       if (error && error.code === 401) return null;
       console.error("AuthService.getCurrentUser error:", error);
       
     }
   }
 
-  // delete all sessions (logout)
   async logout() {
     try {
       await this.account.deleteSessions();

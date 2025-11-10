@@ -87,7 +87,7 @@ function Post() {
         {/* Posts Grid */}
         {posts && posts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {visiblePosts.map((post, index) => (
+            {visiblePosts.map((post) => (
               <div 
                 key={post.$id} 
                 className="group"

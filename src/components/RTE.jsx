@@ -18,7 +18,7 @@ function RTE({ name = "content", control, label, defaultValue = "" }) {
         render={({ field: { onChange, value } }) => (
           <Editor
             apiKey="x62yk850oyaz6nb3wscoz9ezzeaotnro1secmno47c85wf69"
-            value={value} // Controlled value from RHF
+            value={value} 
             init={{
               height: 500,
               menubar: true,
@@ -35,7 +35,7 @@ function RTE({ name = "content", control, label, defaultValue = "" }) {
               content_style:
                 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }',
             }}
-            onEditorChange={onChange} // Correct prop name
+            onEditorChange={onChange} 
           />
         )}
       />

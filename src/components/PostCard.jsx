@@ -4,9 +4,7 @@ import { Link } from 'react-router-dom'
 
 function PostCard({ $id, title, featureImage, content, status, $createdAt, authorName}) {
   
- 
 
-  // Format date
   const formatDate = (dateString) => {
     if (!dateString) return "";
     const date = new Date(dateString);
@@ -17,12 +15,12 @@ function PostCard({ $id, title, featureImage, content, status, $createdAt, autho
     });
   };
 
-  // Calculate estimated reading time
+
   const getReadingTime = (htmlContent) => {
     if (!htmlContent) return 1;
     const textContent = htmlContent.replace(/<[^>]*>/g, '');
     const words = textContent.split(' ').length;
-    const minutes = Math.ceil(words / 200); // Average reading speed
+    const minutes = Math.ceil(words / 200); 
     return Math.max(1, minutes);
   };
 
@@ -30,7 +28,6 @@ function PostCard({ $id, title, featureImage, content, status, $createdAt, autho
     <Link to={`/post/${$id}`} className="block h-full">
       <article className="group w-full bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 h-full flex flex-col">
         
-        {/* Image Section */}
         <div className="relative h-48 bg-gradient-to-br from-gray-100 to-gray-200 overflow-hidden">
           <img
             src={service.getFileURL(featureImage)}
@@ -38,8 +35,7 @@ function PostCard({ $id, title, featureImage, content, status, $createdAt, autho
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
             loading="lazy"
           />
-          
-          {/* Gradient Overlay */}
+
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           
           {/* Status Badge */}

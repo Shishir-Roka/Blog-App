@@ -73,7 +73,6 @@ export class Service {
     }
   }
 
-  // listDocuments for multiple posts — queries must be an array of Query.* calls
   async getPosts(queries = [Query.equal("status", "active")]) {
     try {
       return await this.databases.listDocuments(
@@ -87,7 +86,6 @@ export class Service {
     }
   }
 
-  // upload a File object (from input[type=file])
   async uploadFile(file) {
     try {
       return await this.bucket.createFile(
